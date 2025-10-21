@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Transfer Funds{% endblock %}
+
+{% block content %}
+<div class="account-card mx-auto" style="max-width: 600px;">
+    <h4>Transfer Funds</h4>
+    <p class="text-muted">Move money between your accounts or to another customer's account.</p>
+
+    <form method="POST">
+        <!-- From Account -->
+        <div class="mb-3">
+            <label for="from_account" class="form-label">From Account</label>
+            <select name="from_account_id" id="from_account" class="form-select" required>
+                <option value="" selected disabled>Select your account</option>
+                {% for acct in user_accounts %}
+                <option value="{{ acct.account_id }}">
+                    {{ acct.account_type }} (ID: {{ acct.account_id }}) - ${{ "%.2f"|format(acct.balance) }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- To Account -->
+        <div class="mb-3">
+            <label for="to_account" class="form-label">To Account</label>
+            <input type="number" name="to_account_id" id="to_account" class="form-control" placeholder="Enter destination account ID" required>
+        </div>
+
+        <!-- Amount -->
+        <div class="mb-3">
+            <label for="amount" class="form-label">Amount ($)</label>
+            <input type="number" name="amount" id="amount" class="form-control" step="0.01" min="0.01" required>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-column gap-2">
+            <button type="submit" class="btn btn-warning w-100">Transfer</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary w-100">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

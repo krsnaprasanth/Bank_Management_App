@@ -1,0 +1,132 @@
+/* ---------------- Body & Typography ---------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------------- Flash Messages ---------------- */
+.alert {
+    font-size: 0.95rem;
+}
+
+/* ---------------- Account Cards ---------------- */
+.account-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.account-card h5 {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+.account-card small {
+    color: #6c757d;
+}
+
+/* ---------------- Balance Progress Bar ---------------- */
+.progress {
+    background-color: #e9ecef;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    background-color: #0d6efd;
+}
+
+/* ---------------- Recent Transactions ---------------- */
+.recent-tx {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recent-tx li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 0.9rem;
+}
+
+.recent-tx li:last-child {
+    border-bottom: none;
+}
+
+/* Transaction type colors */
+.txn-type.deposit {
+    color: #28a745; /* green */
+    font-weight: 600;
+}
+
+.txn-type.withdrawal {
+    color: #dc3545; /* red */
+    font-weight: 600;
+}
+
+.txn-type.transfer-in {
+    color: #0d6efd; /* blue */
+    font-weight: 600;
+}
+
+.txn-type.transfer-out {
+    color: #fd7e14; /* orange */
+    font-weight: 600;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.w-48 {
+    width: 48%;
+}
+
+/* ---------------- Badges ---------------- */
+.badge {
+    font-size: 0.8rem;
+    padding: 0.25em 0.5em;
+    border-radius: 0.5rem;
+}
+
+.savings-badge {
+    background-color: #0dcaf0;
+    color: #fff;
+}
+
+.current-badge {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.salary-badge {
+    background-color: #198754;
+    color: #fff;
+}

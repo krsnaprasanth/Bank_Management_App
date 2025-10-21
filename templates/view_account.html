@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Account {{ account.account_id }} - Bank App{% endblock %}
+
+{% block content %}
+<!-- Account Header -->
+<div class="mb-4">
+    <h2>{{ account.account_type }} Account</h2>
+    <p class="text-muted">Account ID: {{ account.account_id }} | Balance: ${{ "%.2f"|format(account.balance) }}</p>
+</div>
+
+<!-- Action Buttons -->
+<div class="mb-4 d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('deposit', account_id=account.account_id) }}" class="btn btn-success">Deposit</a>
+    <a href="{{ url_for('withdraw', account_id=account.account_id) }}" class="btn btn-danger">Withdraw</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<!-- Transactions Table -->
+<div class="table-responsive">
+    <table class="table table-striped table-hover transactions-table">
+        <thead class="table-primary">
+            <tr>
+                <th>Date & Time</th>
+                <th>Transaction Type</th>
+                <th>Amount ($)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for txn in transactions %}
+            <tr>
+                <td>{{ txn.transaction_date.strftime('%b %d, %Y %I:%M %p') }}</td>
+                <td>
+                    <span class="txn-type {{ txn.transaction_type|lower|replace(' ', '-') }}">
+                        {{ txn.transaction_type }}
+                    </span>
+                </td>
+                <td>{{ "%.2f"|format(txn.amount) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" class="text-center text-muted">No transactions found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+# Git ignore file
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+bank_env/
+venv/
+env/
+.venv/
+
+# Flask instance folder
+instance/
+
+# PyCharm / VSCode
+.idea/
+.vscode/
+
+# MacOS files
+.DS_Store
+
+# Logs
+*.log
+
+# Database files (if any local copies)
+*.db
+*.sqlite3
+
+# Secret keys
+*.env
